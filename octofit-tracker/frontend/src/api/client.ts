@@ -6,3 +6,21 @@ export async function getJson<T>(path: string): Promise<T> {
   if (!response.ok) throw new Error(`Request failed with ${response.status}`);
   return response.json() as Promise<T>;
 }
+
+export type Activity = { type: string; minutes: number; points: number };
+export type Team = { name: string; members: string[] };
+export type LeaderboardEntry = { teamName: string; totalPoints: number; rank: number };
+export type WorkoutSuggestion = {
+  title: string;
+  reason: string;
+  focus?: string;
+  minutes?: number;
+  difficulty?: string;
+};
+
+export const apiPaths = {
+  activities: '/api/activities',
+  teams: '/api/teams',
+  leaderboard: '/api/leaderboard',
+  workoutSuggestions: (userEmail: string) => `/api/workouts/suggestions/${encodeURIComponent(userEmail)}`,
+};
