@@ -1,7 +1,9 @@
 import { CapabilityCard } from './CapabilityCard.js';
-import { getWorkoutSuggestions } from '../api/client.js';
+import { apiPaths, getJson, type WorkoutSuggestion } from '../api/client.js';
 
-const loadSuggestions = () => getWorkoutSuggestions('mona@example.com');
+const loadSuggestions = () =>
+  getJson<{ suggestions: WorkoutSuggestion[] }>(apiPaths.workoutSuggestions('mona@example.com'))
+    .then(({ suggestions }) => suggestions);
 
 export default function Workouts() {
   return (

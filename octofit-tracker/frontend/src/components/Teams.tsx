@@ -1,5 +1,7 @@
 import { CapabilityCard } from './CapabilityCard.js';
-import { getTeams } from '../api/client.js';
+import { apiPaths, getJson, type Team } from '../api/client.js';
+
+const loadTeams = () => getJson<{ teams: Team[] }>(apiPaths.teams).then(({ teams }) => teams);
 
 export default function Teams() {
   return (
@@ -7,7 +9,7 @@ export default function Teams() {
       title="Teams"
       description="Manage teams and members."
       emptyMessage="No teams yet."
-      load={getTeams}
+      load={loadTeams}
       renderItem={(team) => <>{team.name} — {team.members.length} {team.members.length === 1 ? 'member' : 'members'}</>}
     />
   );

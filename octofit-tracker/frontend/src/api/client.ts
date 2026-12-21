@@ -18,24 +18,9 @@ export type WorkoutSuggestion = {
   difficulty?: string;
 };
 
-export async function getActivities(): Promise<Activity[]> {
-  const { activities } = await getJson<{ activities: Activity[] }>('/api/activities');
-  return activities;
-}
-
-export async function getTeams(): Promise<Team[]> {
-  const { teams } = await getJson<{ teams: Team[] }>('/api/teams');
-  return teams;
-}
-
-export async function getLeaderboard(): Promise<LeaderboardEntry[]> {
-  const { leaderboard } = await getJson<{ leaderboard: LeaderboardEntry[] }>('/api/leaderboard');
-  return leaderboard;
-}
-
-export async function getWorkoutSuggestions(userEmail: string): Promise<WorkoutSuggestion[]> {
-  const { suggestions } = await getJson<{ suggestions: WorkoutSuggestion[] }>(
-    `/api/workouts/suggestions/${encodeURIComponent(userEmail)}`,
-  );
-  return suggestions;
-}
+export const apiPaths = {
+  activities: '/api/activities',
+  teams: '/api/teams',
+  leaderboard: '/api/leaderboard',
+  workoutSuggestions: (userEmail: string) => `/api/workouts/suggestions/${encodeURIComponent(userEmail)}`,
+};

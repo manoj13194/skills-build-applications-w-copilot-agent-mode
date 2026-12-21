@@ -1,5 +1,8 @@
 import { CapabilityCard } from './CapabilityCard.js';
-import { getLeaderboard } from '../api/client.js';
+import { apiPaths, getJson, type LeaderboardEntry } from '../api/client.js';
+
+const loadLeaderboard = () =>
+  getJson<{ leaderboard: LeaderboardEntry[] }>(apiPaths.leaderboard).then(({ leaderboard }) => leaderboard);
 
 export default function Leaderboard() {
   return (
@@ -7,7 +10,7 @@ export default function Leaderboard() {
       title="Leaderboard"
       description="Compare team point totals."
       emptyMessage="No leaderboard rankings yet."
-      load={getLeaderboard}
+      load={loadLeaderboard}
       renderItem={(entry) => <>{entry.rank}. {entry.teamName} — {entry.totalPoints} points</>}
     />
   );
